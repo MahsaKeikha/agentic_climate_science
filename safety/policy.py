@@ -20,7 +20,7 @@ BLOCKED_ACTIONS = {
 
 
 def check(context: dict) -> dict:
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {
             "allowed": False,
